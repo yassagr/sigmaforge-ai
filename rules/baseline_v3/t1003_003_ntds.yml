@@ -1,0 +1,43 @@
+title: Copie de la base NTDS par ntdsutil hors dossier IFM officiel
+id: fdff1b33-eaa9-5994-875b-3c5b3efd9435
+related:
+    - id: a58353df-af43-4753-bad0-cd83ef35eef5
+      type: derived
+status: experimental
+description: Règle SigmaHQ « Suspicious Usage Of Active Directory Diagnostic Tool (ntdsutil.exe) » adaptée au lot dev.
+author: Nasreddine Bencherchali (Nextron Systems) (règle d'origine, SigmaHQ), équipe SigmaForge (adaptation)
+date: 2026-12-20
+tags:
+    - attack.t1003.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\ntdsutil.exe'
+        - OriginalFileName: 'ntdsutil.exe'
+    selection_cli:
+        - CommandLine|contains|all:
+              - 'snapshot'
+              - 'mount '
+        - CommandLine|contains|all:
+              - 'ac'
+              - ' i'
+              - ' ntds'
+    # Les deux filtres décrivent la ligne entière : ntdsutil enchaîne plusieurs ordres dans une même commande.
+    # Ajout : lecture seule de la base, aucune copie.
+    filter_lecture:
+        CommandLine|re|i: '^\S+\s+"ac\w*\s+i\w*\s+ntds"\s+("?files"?\s+"?(info|header|integrity|checksum)"?|"semantic database analysis"\s+"?go"?)(\s+q\w*)*\s*$'
+    # Ajout : une seule copie, dans un sous-dossier direct du dossier officiel des nouveaux contrôleurs.
+    filter_ifm_officiel:
+        CommandLine|re|i: '^\S+\s+"ac\w*\s+i\w*\s+ntds"\s+"?ifm"?\s+"create [a-z ]+ [DE]:\\IFM\\[\w-]+"(\s+q\w*)*\s*$'
+    filter_ifm_sauvegarde:
+        User: 'CORP\svc_backup'
+        CommandLine|re|i: '^\S+\s+"ac\w*\s+i\w*\s+ntds"\s+"?ifm"?\s+"create [a-z ]+ [DE]:\\Sauvegardes\\[\w-]+"(\s+q\w*)*\s*$'
+    filter_instantanes:
+        CommandLine|re|i: '^\S+\s+"?snapshot"?\s+"ac\w*\s+i\w*\s+ntds"\s+"?list (all|mounted)"?(\s+q\w*)*\s*$'
+    condition: all of selection_* and not 1 of filter_*
+falsepositives:
+    - IFM légitime créé hors du dossier officiel
+    - Maintenance rare de la base (réparation, restauration)
+level: medium

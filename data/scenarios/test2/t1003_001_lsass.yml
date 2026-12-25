@@ -1,0 +1,187 @@
+- id: t1003_001_lsass-test2-a1
+  split: test2
+  kind: attack
+  source: synthetic
+  note: 'Copie de LSASS avec un espace entre la DLL et la fonction, sortie en .out.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump 588 C:\Windows\Temp\debug.out full'
+    ParentImage: C:\Windows\System32\cmd.exe
+    User: CORP\adm_lopez
+    IntegrityLevel: High
+- id: t1003_001_lsass-test2-a2
+  split: test2
+  kind: attack
+  source: synthetic
+  note: 'Fonction appelée par son numéro, chemin de l''outil entre guillemets.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: '"C:\Windows\System32\rundll32.exe" C:\Windows\System32\comsvcs.dll, #24 884 \Windows\Temp\cache.dat full'
+    ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    User: NT AUTHORITY\SYSTEM
+    IntegrityLevel: System
+- id: t1003_001_lsass-test2-a3
+  split: test2
+  kind: attack
+  source: synthetic
+  note: 'DLL et fichier de sortie entre guillemets, lancé par WMI.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32 "C:\Windows\System32\comsvcs.dll",MiniDump 1032 "C:\Users\Public\mem.zip" full'
+    ParentImage: C:\Windows\System32\wbem\WmiPrvSE.exe
+    User: NT AUTHORITY\SYSTEM
+    IntegrityLevel: System
+- id: t1003_001_lsass-test2-a4
+  split: test2
+  kind: attack
+  source: synthetic
+  note: 'DLL donnée sans extension, chemin court.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32 comsvcs,MiniDump 612 C:\Windows\Temp\sv.dmp full'
+    ParentImage: C:\Windows\System32\cmd.exe
+    User: CORP\adm_dupont
+    IntegrityLevel: High
+- id: t1003_001_lsass-test2-a5
+  split: test2
+  kind: attack
+  source: synthetic
+  note: 'Numéro de fonction écrit avec des zéros devant, chemin en minuscules.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe c:\windows\system32\comsvcs.dll,#+0000024 756 c:\users\public\documents\lsa.log full'
+    ParentImage: C:\Windows\System32\cmd.exe
+    User: NT AUTHORITY\SYSTEM
+    IntegrityLevel: System
+- id: t1003_001_lsass-test2-a6
+  split: test2
+  kind: attack
+  source: synthetic
+  note: 'Lancé depuis un exécutable déposé dans Temp, sortie sur un autre disque.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump 648 D:\share\out.bin full'
+    ParentImage: C:\Windows\Temp\svchelper.exe
+    User: CORP\svc_sql
+    IntegrityLevel: High
+- id: t1003_001_lsass-test2-a7
+  split: test2
+  kind: attack
+  source: synthetic
+  note: 'Option de fin en majuscules et sortie dans PerfLogs.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'RUNDLL32.EXE C:\WINDOWS\SYSTEM32\COMSVCS.DLL, MiniDump 704 C:\PerfLogs\p.tmp FULL'
+    ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    User: CORP\adm_ben
+    IntegrityLevel: High
+- id: t1003_001_lsass-test2-a8
+  split: test2
+  kind: attack
+  source: synthetic
+  note: 'Appel par numéro, sans espace après la virgule, lancé par une tâche planifiée.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe comsvcs.dll,#24 920 C:\ProgramData\Microsoft\Crypto\x.log full'
+    ParentImage: C:\Windows\System32\svchost.exe
+    User: NT AUTHORITY\SYSTEM
+    IntegrityLevel: System
+- id: t1003_001_lsass-test2-n1
+  split: test2
+  kind: hard_negative
+  source: sigmahq
+  note: 'Ouverture normale du gestionnaire de mots de passe Windows.'
+  file: proc_creation_win_rundll32_keymgr/a4694263-59a8-4608-a3a0-6f8d3a51664c.json
+  match: keymgr
+- id: t1003_001_lsass-test2-n2
+  split: test2
+  kind: hard_negative
+  source: synthetic
+  note: 'Ouverture des options Internet par le Panneau de configuration.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe shell32.dll,Control_RunDLL inetcpl.cpl,,4'
+    ParentImage: C:\Windows\explorer.exe
+    User: CORP\a.martin
+    IntegrityLevel: Medium
+- id: t1003_001_lsass-test2-n3
+  split: test2
+  kind: hard_negative
+  source: synthetic
+  note: 'Installation d''une imprimante réseau par le support.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe printui.dll,PrintUIEntry /in /n"\\printsrv01\HP-Etage2"'
+    ParentImage: C:\Windows\System32\cmd.exe
+    User: CORP\helpdesk01
+    IntegrityLevel: High
+- id: t1003_001_lsass-test2-n4
+  split: test2
+  kind: hard_negative
+  source: synthetic
+  note: 'Verrouillage de la session par l''utilisateur.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe user32.dll,LockWorkStation'
+    ParentImage: C:\Windows\explorer.exe
+    User: CORP\s.benali
+    IntegrityLevel: Medium
+- id: t1003_001_lsass-test2-n5
+  split: test2
+  kind: hard_negative
+  source: synthetic
+  note: 'Tâche d''optimisation de Windows lancée par le système.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe advapi32.dll,ProcessIdleTasks'
+    ParentImage: C:\Windows\System32\svchost.exe
+    User: NT AUTHORITY\SYSTEM
+    IntegrityLevel: System
+- id: t1003_001_lsass-test2-n6
+  split: test2
+  kind: hard_negative
+  source: synthetic
+  note: 'Ouverture d''un dossier compressé depuis l''Explorateur.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe C:\Windows\System32\zipfldr.dll,RouteTheCall C:\Users\a.martin\Desktop\rapport.zip'
+    ParentImage: C:\Windows\explorer.exe
+    User: CORP\a.martin
+    IntegrityLevel: Medium
+- id: t1003_001_lsass-test2-n7
+  split: test2
+  kind: hard_negative
+  source: synthetic
+  note: 'Ouverture d''un lien de l''intranet depuis le courrier.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe C:\Windows\System32\url.dll,FileProtocolHandler https://intranet.corp.local/rh/conges'
+    ParentImage: C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE
+    User: CORP\k.lemoine
+    IntegrityLevel: Medium
+- id: t1003_001_lsass-test2-n8
+  split: test2
+  kind: hard_negative
+  source: synthetic
+  note: 'Ouverture des variables d''environnement par un administrateur.'
+  event:
+    Image: C:\Windows\System32\rundll32.exe
+    OriginalFileName: RUNDLL32.EXE
+    CommandLine: 'rundll32.exe sysdm.cpl,EditEnvironmentVariables'
+    ParentImage: C:\Windows\explorer.exe
+    User: CORP\adm_ben
+    IntegrityLevel: High

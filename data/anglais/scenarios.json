@@ -1,0 +1,5 @@
+{"t1003_001_lsass":{"name":"LSASS memory dump via comsvcs","description":"An attacker uses rundll32.exe with the comsvcs.dll library and its MiniDump function (or its ordinal 24) to copy the memory of the LSASS process, which contains credentials."},
+"t1003_002_sam":{"name":"SAM hive copy via reg.exe","description":"An attacker uses reg.exe with save or export to copy the SAM, SYSTEM or SECURITY registry hives, in order to extract local password hashes."},
+"t1003_003_ntds":{"name":"NTDS database copy via ntdsutil","description":"On a domain controller, an attacker uses ntdsutil.exe and its IFM (install from media) function to copy the NTDS.dit database, which contains the hashes of all domain accounts."},
+"t1197_bitsadmin":{"name":"Download via bitsadmin","description":"An attacker uses bitsadmin.exe, a normal Windows tool, to download a malicious file from the Internet to a user folder or a public folder."},
+"t1218_005_mshta":{"name":"Script execution via mshta","description":"An attacker uses mshta.exe, a normal Windows tool, to run VBScript or JavaScript code written in the command, or an HTA file from the Internet or from a user folder."}}

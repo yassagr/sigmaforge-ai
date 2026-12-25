@@ -1,0 +1,35 @@
+title: Téléchargement par bitsadmin hors du serveur interne
+id: 6592415c-012d-5843-88ca-8878a1796f11
+related:
+    - id: d059842b-6b9d-4ed1-b5c3-5b89143c6ede
+      type: derived
+status: experimental
+description: Règle SigmaHQ « File Download Via Bitsadmin » adaptée au lot dev.
+author: Michael Haag, FPT.EagleEye (règle d'origine, SigmaHQ), équipe SigmaForge (adaptation)
+date: 2026-12-20
+tags:
+    - attack.t1197
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\bitsadmin.exe'
+        - OriginalFileName: 'bitsadmin.exe'
+    # Modifié : sans espaces autour des options, car bitsadmin accepte "/transfer" entre guillemets et les tabulations.
+    selection_cmd:
+        CommandLine|contains: '/transfer'
+    selection_cli_1:
+        CommandLine|contains:
+            - '/create'
+            - '/addfile' # couvre aussi /addfilewithranges
+    selection_cli_2:
+        CommandLine|contains: 'http'
+    # Ajout : le serveur de déploiement est une source connue, seulement s'il est l'unique source de la commande.
+    # bitsadmin accepte plusieurs couples URL/fichier : on contrôle donc la ligne entière.
+    filter_interne:
+        CommandLine|re|i: '^\S+\s+(/?[\w"-]+\s+)+https?://deploy\.corp\.local/[\w./-]+\s+("[^"]+"|\S+)\s*$'
+    condition: selection_img and (selection_cmd or all of selection_cli_*) and not filter_interne
+falsepositives:
+    - Logiciel légitime qui télécharge avec bitsadmin
+level: medium

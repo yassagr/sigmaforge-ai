@@ -1,0 +1,48 @@
+title: Copie de la mémoire de LSASS par comsvcs.dll, même renommée
+id: 6f2c5907-1f76-40c0-93ef-21305610d648
+related:
+    - id: 646ea171-dded-4578-8a4d-65e9822892e3
+      type: derived
+status: experimental
+description: Règle SigmaHQ « Process Memory Dump Via Comsvcs.DLL » adaptée aux contournements connus.
+author: Florian Roth (Nextron Systems), Modexp, Nasreddine Bencherchali (Nextron Systems), Swachchhanda Shrawan Poudel (Nextron Systems) (règle d'origine, SigmaHQ), équipe SigmaForge (adaptation)
+date: 2026-12-20
+tags:
+    - attack.t1003.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\rundll32.exe'
+        - OriginalFileName: 'RUNDLL32.EXE'
+        - CommandLine|contains: 'rundll32'
+    selection_cli_1:
+        CommandLine|contains|all:
+            - 'comsvcs'
+            - 'full'
+        CommandLine|contains:
+            - '#-'
+            - '#+'
+            - '#24'
+            - '24 '
+            - 'MiniDump' # Matches MiniDump and MinidumpW
+            - '#65560' # ordinal is 16 bit ordinal, so if you make the number large enough (don't fit in 16 bit space), then it normally wraps around.  for e.g ordinal 24 can be also represented by 65560 (65536+24)
+    # Ajout : DLL copiée sous un autre nom, ou autre numéro équivalent à 24 (131096...).
+    # Forme reconnue : fonction, PID, fichier de sortie, puis « full ».
+    selection_cli_2:
+        CommandLine|re|i: '(minidump\w?|#[+-]?\d+)[\s"]+\d+\s+\S.*\sfull\b'
+    selection_generic:
+        CommandLine|contains|all:
+            - '24'
+            - 'comsvcs'
+            - 'full'
+        CommandLine|contains:
+            - ' #'
+            - ',#'
+            - ', #'
+            - '"#'
+    condition: (selection_img and 1 of selection_cli_*) or selection_generic
+falsepositives:
+    - Copie mémoire d'un autre processus par un développeur (le PID ne dit pas lequel)
+level: high

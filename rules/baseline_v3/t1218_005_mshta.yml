@@ -1,0 +1,46 @@
+title: Exécution de script par mshta
+id: 83c03bc6-0b68-5875-ac96-5110eb73ba0c
+related:
+    - id: b98d0db6-511d-45de-ad02-e82a98729620
+      type: derived
+status: experimental
+description: Règle SigmaHQ « Remotely Hosted HTA File Executed Via Mshta.EXE » adaptée au lot dev.
+author: Nasreddine Bencherchali (Nextron Systems) (règle d'origine, SigmaHQ), équipe SigmaForge (adaptation)
+date: 2026-12-20
+tags:
+    - attack.t1218.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\mshta.exe'
+        - OriginalFileName: 'MSHTA.EXE'
+    selection_cli:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+            - 'ftp://'
+            # Ajout : HTA lu sur un partage réseau (SMB ou WebDAV).
+            - ' \\\\'
+            - '"\\\\'
+            # Ajout : code écrit directement dans la commande.
+            - 'vbscript:'
+            - 'javascript:'
+            - 'about:'
+            # Ajout : HTA placé dans un dossier où un utilisateur standard peut écrire.
+            - '\Users\'
+            - '\ProgramData\'
+            - '\Temp\'
+    filter_interne:
+        CommandLine|re|i: '^\S+\s+"?(https?://(intranet|deploy|srv-apps)\.corp\.local/|\\\\(srv-apps\.corp\.local|deploy01\\apps|corp\.local\\NETLOGON)\\)[\w./\\-]+\.hta"?\s*$'
+    filter_deploiement:
+        ParentImage: 'C:\Windows\CCM\CcmExec.exe'
+        User: 'NT AUTHORITY\SYSTEM'
+        CommandLine|contains: '\ProgramData\'
+    filter_message:
+        CommandLine|re|i: '^\S+\s+"?vbscript:Close\(MsgBox\("[^"]*",\d+,"[^"]*"\)\)"?\s*$'
+    condition: all of selection_* and not 1 of filter_*
+falsepositives:
+    - Application interne qui ouvre un HTA depuis le web, un partage réseau ou un dossier utilisateur
+level: high

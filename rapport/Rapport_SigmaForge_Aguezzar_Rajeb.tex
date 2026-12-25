@@ -1,0 +1,533 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Packages ────────────────────────────────────────────────────────────────
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage[hidelinks, colorlinks=true, linkcolor=black, urlcolor=bleufonce, citecolor=black]{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{needspace}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, shapes.geometric}
+
+% ─── Couleurs mates ──────────────────────────────────────────────────────────
+\definecolor{texte}{RGB}{45, 50, 56}
+\definecolor{bleu}{RGB}{92, 128, 163}
+\definecolor{bleufonce}{RGB}{55, 84, 113}
+\definecolor{bleupale}{RGB}{235, 241, 247}
+\definecolor{bleubord}{RGB}{178, 197, 215}
+\definecolor{vert}{RGB}{112, 160, 136}
+\definecolor{vertpale}{RGB}{233, 243, 238}
+\definecolor{ocre}{RGB}{212, 158, 106}
+\definecolor{ocrepale}{RGB}{251, 242, 232}
+\definecolor{gris}{RGB}{105, 112, 120}
+\definecolor{grisclair}{RGB}{200, 206, 212}
+\color{texte}
+
+% ─── Titres ──────────────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{bleufonce}}
+  {\thesection.}{0.5em}{}
+  [\color{bleu}\titlerule]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{bleu}}
+  {\thesubsection}{0.5em}{}
+
+% ─── En-tête et pied de page ─────────────────────────────────────────────────
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{gris}{\textbf{EMSI · 5\textsuperscript{ème} CIRA G3}}}
+\fancyhead[R]{\small\textcolor{gris}{SigmaForge AI}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\captionsetup{font=small, labelfont={bf,color=bleufonce}}
+
+% ─── Boîtes ──────────────────────────────────────────────────────────────────
+\tcbuselibrary{skins, breakable}
+\newtcolorbox{infobox}[1][]{
+  enhanced, colback=bleupale, colframe=bleubord, coltitle=bleufonce, coltext=texte,
+  fonttitle=\bfseries\small, arc=4pt, boxrule=0.5pt, #1
+}
+\newtcolorbox{evobox}[1][]{
+  enhanced, colback=white, colframe=bleu, coltitle=white, colbacktitle=bleu, coltext=texte,
+  fonttitle=\bfseries\small, fontupper=\small, arc=3pt, boxrule=0.6pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt, title={De la version 1 à la version 3}, #1
+}
+
+\pgfplotsset{legendepleine/.style={legend image code/.code={\draw[##1, draw=none] (0cm,-0.1cm) rectangle (0.35cm,0.13cm);}}}
+
+% ─── Extraits de règle ───────────────────────────────────────────────────────
+\lstset{
+  basicstyle=\ttfamily\footnotesize\color{texte},
+  breaklines=true, frame=single, rulecolor=\color{bleubord},
+  backgroundcolor=\color{bleupale}, showstringspaces=false,
+  xleftmargin=5pt, xrightmargin=5pt, columns=fullflexible, keepspaces=true
+}
+
+% ─── Styles des schémas ──────────────────────────────────────────────────────
+\tikzset{
+  bloc/.style={draw=bleu, fill=bleupale, rounded corners=3pt, align=center, font=\small,
+               minimum height=1cm, inner sep=5pt, line width=0.7pt,
+               execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}},
+  plein/.style={bloc, fill=bleu, text=white, font=\small\bfseries},
+  ok/.style={bloc, draw=vert, fill=vertpale},
+  alerte/.style={bloc, draw=ocre, fill=ocrepale},
+  fl/.style={-{Stealth[length=2.4mm]}, line width=0.8pt, color=bleufonce},
+  note/.style={font=\footnotesize, color=gris, align=center}
+}
+\sloppy
+
+\hypersetup{pdftitle={SigmaForge AI}, pdfauthor={Yasser Aguezzar, Mohammed Rajeb}}
+\begin{document}
+
+% ─── PAGE DE GARDE ────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    {\Large\bfseries\color{bleufonce} École Marocaine des Sciences de l'Ingénieur}\\[0.3cm]
+    {\large\color{gris} EMSI Casablanca}\\[0.2cm]
+    \vspace{0.2cm}
+    \noindent{\color{bleubord}\rule{\textwidth}{0.4pt}}
+    \vspace{1cm}
+
+    {\normalsize\color{gris} 5\textsuperscript{ème} Année Ingénierie Informatique et Réseaux}\\[0.1cm]
+    {\normalsize\color{gris} Filière : 5CIRA, Groupe 3}\\[0.1cm]
+    {\normalsize\color{gris} Module : Intelligence Artificielle pour la Cybersécurité}
+  \end{center}
+
+  \vspace{0.8cm}
+  \begin{center}
+    {\Huge\bfseries\color{bleufonce} Rapport de Projet}\\[1cm]
+    \begin{tcolorbox}[enhanced, width=0.88\textwidth, colback=bleu, colframe=bleu, arc=6pt, top=10pt, bottom=10pt]
+      \centering
+      {\LARGE\bfseries\color{white} SigmaForge AI}\\[0.4cm]
+      {\large\bfseries\color{white} Detection Engineering avec RAG}\\[0.4cm]
+      {\normalsize\color{white} Écriture, test et correction automatiques de règles de détection Sigma avec un modèle de langage local}
+    \end{tcolorbox}
+  \end{center}
+
+  \vspace{1.5cm}
+  \begin{center}
+    \Large \textbf{Réalisé par :}\\[0.3cm]
+    Yasser Aguezzar\\[0.15cm]
+    Mohammed Rajeb\\[1.2cm]
+    \textbf{Encadré par :}\\[0.3cm]
+    Pr. Idriss Moumen\\[1.2cm]
+    \textbf{Année Universitaire 2026-2027}
+  \end{center}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Introduction}
+
+Un SIEM détecte une attaque grâce à des règles. Chaque règle décrit une activité suspecte, et le SIEM lève une alerte quand un événement y correspond. Un analyste écrit ces règles à la main, les essaie, les corrige, puis recommence jusqu'à obtenir un comportement acceptable. Ce travail est long et demande de l'expérience.
+
+SigmaForge AI automatise ce cycle. Un modèle de langage (LLM) écrit la règle, un programme la teste sur des exemples connus, et les erreurs trouvées retournent au modèle pour qu'il se corrige. L'analyste reçoit à la fin une règle déjà testée, qu'il approuve ou rejette.
+
+\begin{infobox}[title={Objectifs du projet}]
+\begin{itemize}[noitemsep, topsep=4pt]
+  \item Produire une règle de détection à partir de la description d'une attaque.
+  \item Vérifier chaque règle automatiquement, sans faire confiance au modèle.
+  \item Réduire les fausses alertes grâce à une boucle de correction.
+  \item Garder la décision finale entre les mains d'un analyste.
+  \item Faire tourner l'ensemble sur un ordinateur portable, sans envoyer de données à l'extérieur.
+\end{itemize}
+\end{infobox}
+
+Les règles sont écrites au format Sigma. C'est un standard ouvert : une même règle se convertit ensuite vers Splunk, Microsoft Sentinel ou un autre SIEM. La bibliothèque publique SigmaHQ en rassemble plusieurs milliers.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\Needspace{12cm}
+\section{Problématique}
+
+Beaucoup d'attaquants n'apportent aucun logiciel malveillant. Ils se servent de programmes déjà installés dans Windows, que les administrateurs emploient aussi tous les jours. Le nom du programme ne permet donc pas de trancher. Une règle doit regarder l'action demandée, la cible, le compte et le programme qui a lancé la commande.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.6cm]
+  \node[alerte, text width=4.1cm] (large) {\textbf{Règle trop large}\\[2pt] elle signale aussi le travail normal};
+  \node[ok, text width=4.1cm, right=of large] (bonne) {\textbf{Règle équilibrée}\\[2pt] elle sépare l'attaque de l'usage normal};
+  \node[alerte, text width=4.1cm, right=of bonne] (etroite) {\textbf{Règle trop étroite}\\[2pt] elle laisse passer des variantes};
+  \node[note, below=0.25cm of large] {fausses alertes};
+  \node[note, below=0.25cm of bonne] {objectif du projet};
+  \node[note, below=0.25cm of etroite] {attaques ratées};
+\end{tikzpicture}
+\caption{L'équilibre à trouver pour chaque règle de détection.}
+\end{figure}
+
+Nous avons choisi cinq techniques d'attaque connues, décrites dans la base MITRE ATT\&CK. Toutes reposent sur un programme légitime de Windows.
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bleupale}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.1cm} p{1.95cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.3cm}}
+\rowcolor{bleu}\textcolor{white}{Attaque} & \textcolor{white}{\textbf{ATT\&CK}} & \textcolor{white}{\textbf{Action de l'attaquant}} & \textcolor{white}{\textbf{Usage normal proche}}\\
+LSASS & T1003.001 & Copier la mémoire du processus d'authentification pour en extraire des secrets & Copie mémoire d'un autre programme, pour un diagnostic\\
+SAM & T1003.002 & Exporter la base des comptes locaux, avec les empreintes de leurs mots de passe & Sauvegarde du registre\\
+NTDS & T1003.003 & Copier la base d'Active Directory, donc tous les comptes du domaine & Préparation d'un contrôleur de domaine\\
+bitsadmin & T1197 & Télécharger un programme malveillant avec le service de transfert de Windows & Déploiement de logiciels\\
+mshta & T1218.005 & Exécuter un script placé dans une page HTA & Petite application interne en HTA\\
+\end{tabularx}
+\caption{Les cinq attaques étudiées et l'usage normal qui leur ressemble.}
+\end{table}
+
+La question du projet est donc la suivante : \textbf{un modèle de langage local peut-il écrire et corriger lui-même une règle qui détecte l'attaque sans gêner le travail normal ?}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\Needspace{6cm}
+\section{Solution proposée}
+
+\subsection{Entrée et sortie}
+
+Le système reçoit la description d'une attaque et des exemples étiquetés «~attaque~» ou «~normal~». Il rend une règle Sigma testée, accompagnée de la liste de ses erreurs éventuelles. Le LLM ne détecte pas les attaques lui-même : il écrit la règle, et c'est elle qui détecte.
+
+\subsection{Architecture générale}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.62cm]
+  \node[bloc, text width=7.4cm] (in) {\textbf{Entrée} : description de l'attaque, exemples étiquetés, fiche de l'entreprise};
+  \node[plein, text width=7.4cm, below=of in] (rag) {1. RAG : chercher les 5 règles publiques proches};
+  \node[plein, text width=7.4cm, below=of rag] (prompt) {2. Prompt : assembler les informations};
+  \node[plein, text width=7.4cm, below=of prompt] (llm) {3. LLM : écrire ou corriger la règle};
+  \node[plein, text width=7.4cm, below=of llm] (mot) {4. Moteur : vérifier et tester la règle};
+  \node[plein, text width=7.4cm, below=of mot] (sel) {5. Sélection : garder la meilleure règle};
+  \node[plein, text width=7.4cm, below=of sel] (ana) {6. Analyste : approuver ou rejeter};
+  \node[ok, text width=7.4cm, below=of ana] (out) {\textbf{Sortie} : règle Sigma testée et décision enregistrée};
+  \node[bloc, text width=2.6cm, left=0.9cm of rag] (hq) {SigmaHQ\\1003 règles};
+  \foreach \a/\b in {in/rag, rag/prompt, prompt/llm, llm/mot, mot/sel, sel/ana, ana/out} \draw[fl] (\a) -- (\b);
+  \draw[fl] (hq) -- (rag);
+  \draw[fl, color=ocre] (mot.east) -- ++(1.1,0) |- node[note, pos=0.25, right, text width=2.5cm] {boucle de correction\\(8 essais au plus)} (llm.east);
+\end{tikzpicture}
+\caption{Architecture de SigmaForge AI, de la description de l'attaque à la décision.}
+\label{fig:archi}
+\end{figure}
+
+Deux principes guident cette architecture. Le premier est de séparer celui qui écrit et celui qui vérifie : le modèle propose, un programme classique contrôle. Le second est de garder toutes les données en local, car les journaux contiennent des noms de comptes et de machines.
+
+\Needspace{9cm}
+\subsection{Trois versions successives}
+
+Le système actuel est la troisième version. Chacune corrige le problème principal de la précédente.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.75cm]
+  \node[bloc, text width=4cm, minimum height=2.5cm] (v1) {\textbf{Version 1}\\[3pt] Le LLM écrit la règle à partir de zéro, avec des règles proches comme exemples};
+  \node[bloc, text width=4cm, minimum height=2.5cm, right=of v1] (v2) {\textbf{Version 2}\\[3pt] Le LLM corrige la meilleure règle publique trouvée};
+  \node[plein, text width=4cm, minimum height=2.5cm, right=of v2] (v3) {Version 3\\[3pt] \normalfont\small Fiche de l'entreprise, exemples cachés et 8 essais de correction};
+  \draw[fl] (v1) -- (v2); \draw[fl] (v2) -- (v3);
+  \node[note, below=0.25cm of v1, text width=4.2cm] {problème : trop d'attaques ratées};
+  \node[note, below=0.25cm of v2, text width=4.2cm] {problème : trop de fausses alertes};
+  \node[note, below=0.25cm of v3, text width=4.2cm] {résultat : F1 de 92~\%};
+\end{tikzpicture}
+\caption{Évolution du système et problème traité à chaque version.}
+\end{figure}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\Needspace{8cm}
+\section{Données}
+
+Un exemple est un événement Windows de création de processus, avec la bonne réponse connue. Il indique le programme lancé, la ligne de commande, le programme parent, le compte utilisé et le niveau de privilège.
+
+Le jeu compte 279 événements uniques. Parmi eux, 38 sont de vrais enregistrements, issus d'OTRF Security Datasets (licence MIT) et de SigmaHQ (Detection Rule License 1.1). Les 241 autres sont des scénarios fictifs rédigés pour le projet, car les sources publiques contiennent peu de variantes de nos cinq attaques et presque aucun usage normal qui leur ressemble.
+
+\Needspace{8cm}
+\subsection{Séparation des exemples}
+
+Noter une règle sur les exemples qui ont servi à la corriger donnerait un score trop optimiste. Les données ont donc trois rôles.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.6cm]
+  \node[bloc, text width=4.1cm, minimum height=2.7cm] (a) {\textbf{Exemples visibles}\\[3pt] 8 attaques et 8 usages normaux par technique\\[3pt] \textit{écrire et corriger}};
+  \node[bloc, text width=4.1cm, minimum height=2.7cm, right=of a] (b) {\textbf{Exemples cachés}\\[3pt] 8 attaques et 8 usages normaux par technique\\[3pt] \textit{choisir la meilleure règle}};
+  \node[ok, text width=4.1cm, minimum height=2.7cm, right=of b] (c) {\textbf{Lot de test}\\[3pt] 49 attaques et 50 usages normaux au total\\[3pt] \textit{noter une seule fois}};
+  \draw[fl] (a) -- (b); \draw[fl] (b) -- (c);
+  \node[note, below=0.2cm of a, text width=4.2cm] {le LLM voit tout};
+  \node[note, below=0.2cm of b, text width=4.2cm] {le LLM voit seulement le nombre d'erreurs};
+  \node[note, below=0.2cm of c, text width=4.2cm] {le LLM ne voit rien};
+\end{tikzpicture}
+\caption{Les trois rôles des données dans la version 3.}
+\end{figure}
+
+Le lot de test a été utilisé une seule fois, après avoir figé le code et les règles. Cette précaution évite toute fuite de données entre l'écriture de la règle et sa note.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\Needspace{10cm}
+\section{Réalisation, étape par étape}
+
+\subsection{Étape 1 : la recherche de règles proches (RAG)}
+
+Le RAG (\textit{Retrieval-Augmented Generation}) consiste à chercher des documents utiles, puis à les donner au modèle avec la question. Ici, les documents sont 1003 règles SigmaHQ. La recherche renvoie les cinq plus proches de l'attaque décrite.
+
+Elle utilise BM25, un score fondé sur les mots communs qui donne plus de poids aux mots rares. Ce choix convient à nos documents : un nom comme \texttt{ntdsutil} ou \texttt{bitsadmin} désigne presque à lui seul la bonne règle. BM25 est aussi rapide, et on peut expliquer pourquoi une règle est sortie en tête.
+
+\begin{evobox}
+Sans RAG, le modèle écrivait de mémoire et 11 règles sur 15 étaient valides. Avec cinq règles en exemple, les 15 l'étaient. Mais une syntaxe correcte ne suffit pas à bien détecter. La version 2 a donc changé l'usage du RAG : la meilleure règle trouvée devient le \textbf{point de départ}, et le modèle la corrige au lieu de partir d'une page blanche.
+\end{evobox}
+
+\Needspace{7cm}
+\subsection{Étape 2 : la construction du prompt}
+
+Le prompt réunit les consignes d'écriture, la description de l'attaque, les exemples visibles, les règles trouvées et la fiche de l'entreprise. Cette fiche décrit ce qui est habituel : les serveurs internes, les comptes de service, les dossiers de sauvegarde, les fournisseurs autorisés.
+
+\begin{evobox}
+La version 2 détectait presque toutes les attaques, mais avec 17 fausses alertes sur le lot de test. Le modèle ne pouvait pas deviner qu'une sauvegarde lancée chaque nuit par un compte précis est normale. La \textbf{fiche de l'entreprise} lui apporte cette information dans la version 3.
+\end{evobox}
+
+\Needspace{9cm}
+\subsection{Étape 3 : le modèle de langage}
+
+Le modèle retenu est \texttt{ornith-1.5:9b}, qui compte environ 9 milliards de paramètres. Il fonctionne avec Ollama sur une carte graphique RTX 4060 de 8~Go. Nous l'avons choisi après avoir comparé trois modèles sur les mêmes données, avec 15 règles par modèle.
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\rowcolors{2}{bleupale}{white}
+\begin{tabularx}{0.9\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{4cm}}
+\rowcolor{bleu}\textcolor{white}{\textbf{Modèle}} & \textcolor{white}{\textbf{Règles valides}} & \textcolor{white}{\textbf{Attaques détectées}}\\
+\textbf{\texttt{ornith-1.5:9b} (retenu)} & \textbf{15 sur 15} & \textbf{77~\%}\\
+\texttt{qwen2.5-coder:7b} & 14 sur 15 & 53~\%\\
+\texttt{mimo-v2.6:9b} & 11 sur 15 & 50~\%\\
+\end{tabularx}
+\caption{Comparaison des trois modèles sur les exemples de développement (version 1).}
+\end{table}
+
+Le modèle n'est pas entraîné pendant le projet. Ses paramètres ne changent jamais, seul le contenu du prompt évolue. Un \textit{fine-tuning} aurait demandé beaucoup plus de données, et il aurait fallu le refaire à chaque mise à jour des règles publiques.
+
+\Needspace{7cm}
+\subsection{Étape 4 : le moteur de test}
+
+Le moteur est un programme classique, sans intelligence artificielle. Il vérifie d'abord que la règle respecte le format Sigma et n'utilise que des champs existants. Il la convertit ensuite en requête SQL avec pySigma, l'exécute sur les exemples et compare le résultat aux étiquettes. Il en sort deux listes : les attaques ratées et les fausses alertes.
+
+Un LLM peut écrire une règle fausse avec beaucoup d'assurance, et lui demander de se noter lui-même ne serait pas fiable. Le moteur donne toujours le même résultat pour la même règle. Il rejoue aussi chaque attaque avec un programme renommé, une astuce fréquente pour échapper à la détection.
+
+\Needspace{12cm}
+\subsection{Étape 5 : la boucle de correction}
+
+Quand le moteur trouve des erreurs, il les renvoie au modèle : le message d'erreur de syntaxe, les attaques ratées, les fausses alertes et le nombre d'erreurs sur les exemples cachés. Le modèle propose alors une nouvelle version, toujours à partir de la meilleure déjà obtenue.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm and 1.9cm]
+  \node[plein, text width=3.4cm] (l) {LLM\\ \normalfont\small écrit ou corrige};
+  \node[plein, text width=3.4cm, right=of l] (m) {Moteur\\ \normalfont\small teste la règle};
+  \node[draw=ocre, fill=ocrepale, diamond, aspect=2, align=center, font=\small, right=of m, inner sep=1pt, line width=0.7pt] (d) {erreurs ?};
+  \node[alerte, text width=5cm, below=1.1cm of m] (e) {Attaques ratées, fausses alertes, erreur de syntaxe};
+  \node[ok, text width=2.6cm, below=1.1cm of d] (s) {Sélection de la règle};
+  \draw[fl] (l) -- node[note, above] {règle} (m);
+  \draw[fl] (m) -- node[note, above] {résultat} (d);
+  \draw[fl] (d) -- node[note, right] {non} (s);
+  \draw[fl, color=ocre] (d.south west) -- node[note, above left=-2pt] {oui} (e.north east);
+  \draw[fl, color=ocre] (e.west) -| node[note, pos=0.25, below] {prompt complété} (l.south);
+\end{tikzpicture}
+\caption{La boucle de correction entre le modèle et le moteur, avec huit essais au plus.}
+\end{figure}
+
+\begin{evobox}
+La version 1 s'arrêtait après 3 essais et la version 2 après 5. La version 3 en autorise 8. Elle refuse aussi une exclusion qui repose sur un seul indice, car un attaquant l'imiterait facilement : il faut deux indices ensemble, par exemple le programme de sauvegarde \textbf{et} son dossier de destination.
+\end{evobox}
+
+\Needspace{8cm}
+\subsection{Étape 6 : la sélection}
+
+Un LLM contient une part de hasard, donc deux générations donnent deux règles différentes. Le système en lance jusqu'à six : trois adaptent une règle publique et trois partent de zéro. Il garde celle qui se trompe le moins sur les exemples cachés, et s'arrête plus tôt si une règle ne fait plus aucune erreur.
+
+Les exemples cachés servent à repérer le surapprentissage. Une règle peut coller parfaitement aux exemples visibles et échouer sur les autres.
+
+\Needspace{12cm}
+\subsection{Étape 7 : la validation par l'analyste}
+
+L'interface web, réalisée avec Streamlit, suit la même démarche : choisir ou importer un scénario, consulter les règles trouvées, lancer la génération, tester, puis décider. Une règle modifiée doit être testée à nouveau avant d'être approuvée. Chaque génération, chaque test et chaque décision sont enregistrés dans un journal d'audit.
+
+\begin{figure}[H]
+\centering
+\fcolorbox{bleubord}{white}{\includegraphics[width=0.78\textwidth]{img/app_generation.png}}
+\caption{Interface : les essais successifs du modèle pour la base SAM, avec les attaques détectées (TP), les fausses alertes (FP) et les attaques ratées (FN).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fcolorbox{bleubord}{white}{\includegraphics[width=0.78\textwidth]{img/app_test.png}}
+\caption{Interface : le test de la règle retenue, juste avant la décision de l'analyste.}
+\end{figure}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\Needspace{10cm}
+\section{Exemple complet : la base SAM}
+
+Cet exemple reprend un passage réel du système. La recherche classe en première position la règle SigmaHQ qui surveille l'export des ruches du registre. Au premier test, cette règle détecte les 8 attaques visibles, mais elle signale aussi la sauvegarde de nuit.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node[alerte, text width=3cm, minimum height=2.3cm] (a) {\textbf{Essai 1}\\[2pt] 8 attaques sur 8\\1 fausse alerte};
+  \node[alerte, text width=3cm, minimum height=2.3cm, right=of a] (b) {\textbf{Essais 2 à 5}\\[2pt] la sauvegarde est encore signalée};
+  \node[bloc, text width=3cm, minimum height=2.3cm, right=of b] (c) {\textbf{Essai 6}\\[2pt] plus d'erreur, exclusion trop facile à imiter};
+  \node[ok, text width=3cm, minimum height=2.3cm, right=of c] (d) {\textbf{Essai 7}\\[2pt] exclusion à deux indices, règle gardée};
+  \draw[fl] (a) -- (b); \draw[fl] (b) -- (c); \draw[fl] (c) -- (d);
+\end{tikzpicture}
+\caption{Les sept essais du modèle sur la base SAM.}
+\end{figure}
+
+La correction ajoute une exclusion à la règle publique. Voici la partie écrite par le modèle :
+
+\begin{lstlisting}
+filter_backup:
+  ParentImage|endswith: agent.exe
+  CommandLine|re|i: D:\\Backup|D:\\Sauvegardes|E:\\Sauvegardes
+condition: selection_img and selection_cli_flag and selection_cli_hive and not filter_backup
+\end{lstlisting}
+
+La sauvegarde n'est ignorée que si elle vient du programme de sauvegarde et qu'elle écrit dans un dossier prévu pour cela. Sur le lot de test, la règle retenue pour cette attaque détecte les 10 attaques sans aucune fausse alerte.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\Needspace{10cm}
+\section{Résultats}
+
+\subsection{Mesures utilisées}
+
+La \textbf{précision} est la part des alertes qui sont de vraies attaques. Le \textbf{rappel} est la part des attaques détectées. Le \textbf{F1} combine les deux. Nous n'utilisons pas l'exactitude, car presque tous les événements d'une entreprise sont normaux : un système qui n'alerte jamais aurait un excellent score sans rien détecter.
+
+\Needspace{11cm}
+\subsection{Comparaison avec les règles publiques}
+
+La référence est la règle SigmaHQ de chaque attaque, utilisée sans modification.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.86\textwidth, height=6.2cm, bar width=24pt, ymin=0, ymax=112,
+  symbolic x coords={Précision, Rappel, F1}, xtick=data, enlarge x limits=0.28,
+  ylabel={\%}, axis lines*=left, ymajorgrids, grid style={grisclair!60},
+  nodes near coords, nodes near coords style={font=\small, color=texte},
+  legendepleine, legend style={at={(0.5,1.04)}, anchor=south, legend columns=-1, draw=none, font=\small, /tikz/every even column/.append style={column sep=0.5cm}},
+  tick label style={font=\small}, axis line style={color=gris}]
+\addplot[fill=grisclair, draw=none] coordinates {(Précision,78) (Rappel,88) (F1,83)};
+\addplot[fill=bleu, draw=none] coordinates {(Précision,92) (Rappel,92) (F1,92)};
+\legend{Règle SigmaHQ, SigmaForge AI}
+\end{axis}
+\end{tikzpicture}
+\caption{Résultats sur le lot de test (49 attaques, 50 usages normaux).}
+\end{figure}
+
+SigmaForge gagne 9 points de F1 par rapport à la règle publique dont il part. Les fausses alertes passent de 12 à 4. Le total des erreurs baisse pour quatre attaques sur cinq. Pour LSASS, la règle publique ne faisait déjà aucune erreur, et le système l'a conservée.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.86\textwidth, height=5.6cm, bar width=17pt, ymin=0, ymax=9,
+  symbolic x coords={LSASS, SAM, NTDS, bitsadmin, mshta}, xtick=data, enlarge x limits=0.13,
+  ylabel={erreurs}, axis lines*=left, ymajorgrids, grid style={grisclair!60}, ytick={0,2,4,6,8},
+  nodes near coords, nodes near coords style={font=\small, color=texte},
+  legendepleine, legend style={at={(0.5,1.04)}, anchor=south, legend columns=-1, draw=none, font=\small, /tikz/every even column/.append style={column sep=0.5cm}},
+  tick label style={font=\small}, axis line style={color=gris}]
+\addplot[fill=grisclair, draw=none] coordinates {(LSASS,0) (SAM,1) (NTDS,5) (bitsadmin,5) (mshta,7)};
+\addplot[fill=bleu, draw=none] coordinates {(LSASS,0) (SAM,0) (NTDS,2) (bitsadmin,4) (mshta,2)};
+\legend{Règle SigmaHQ, SigmaForge AI}
+\end{axis}
+\end{tikzpicture}
+\caption{Nombre d'erreurs par attaque : attaques ratées et fausses alertes additionnées.}
+\end{figure}
+
+\Needspace{9cm}
+\subsection{Apport de la boucle de correction}
+
+Nous avons noté la première règle, puis celle obtenue après correction. Quand le système adapte une règle publique, le premier essai est cette règle elle-même, choisie par la recherche.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.72\textwidth, height=5cm, bar width=15pt, xmin=0, xmax=108,
+  symbolic y coords={zero, adapt}, ytick=data, yticklabels={Règle écrite de zéro, Règle publique adaptée},
+  enlarge y limits=0.55, xlabel={F1 (\%)}, axis lines*=left, xmajorgrids, grid style={grisclair!60},
+  nodes near coords, nodes near coords style={font=\small, color=texte},
+  legendepleine, legend style={at={(0.5,1.05)}, anchor=south, legend columns=-1, draw=none, font=\small, /tikz/every even column/.append style={column sep=0.5cm}},
+  tick label style={font=\small}, label style={font=\small}, axis line style={color=gris}, reverse legend]
+\addplot[fill=bleu, draw=none] coordinates {(84,zero) (91,adapt)};
+\addplot[fill=grisclair, draw=none] coordinates {(53,zero) (83,adapt)};
+\legend{Après correction, Premier essai}
+\end{axis}
+\end{tikzpicture}
+\caption{Effet de la boucle de correction sur le lot de test.}
+\end{figure}
+
+Le gain est de 31 points quand le modèle part de zéro, et de 8 points quand il part d'une règle publique. Sur les exemples visibles, 25 règles fautives sur 26 ont été améliorées, et 15 n'avaient plus aucune erreur à la fin.
+
+\subsection{Progrès entre la version 2 et la version 3}
+
+Les deux versions ont été notées sur le même lot de test. Le F1 passe de 84~\% à 92~\%, et les fausses alertes de 17 à 4. La fiche de l'entreprise, les exemples cachés et les essais supplémentaires ont été ajoutés ensemble, ce gain est donc celui de l'ensemble.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\Needspace{11cm}
+\section{Limites et perspectives}
+
+Voici les limites que nous avons constatées et ce que nous prévoyons pour chacune.
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.4}
+\rowcolors{2}{bleupale}{white}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\rowcolor{bleu}\textcolor{white}{\textbf{Limite actuelle}} & \textcolor{white}{\textbf{Perspective}}\\
+La carte graphique de 8~Go limite la taille du modèle & Essayer un LLM plus grand sur un serveur local, pour des corrections plus précises en moins d'essais\\
+La recherche compare les mots et ne reconnaît pas les synonymes & Ajouter des \textit{embeddings} multilingues et combiner les deux recherches\\
+Le lot de test est composé de scénarios fictifs, sur cinq attaques & Tester sur les journaux d'une vraie entreprise et couvrir plus de techniques ATT\&CK\\
+Trois des quatre attaques ratées viennent d'une exclusion trop large & Rendre plus strict le contrôle des exclusions proposées\\
+Le système a besoin d'exemples étiquetés & Utiliser les décisions de l'analyste comme nouveaux exemples\\
+\end{tabularx}
+\caption{Limites du système et améliorations prévues.}
+\end{table}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\Needspace{6cm}
+\section{Conclusion}
+
+SigmaForge AI prend en charge le cycle complet d'une règle de détection : la recherche, l'écriture, le test et la correction. Sur un lot jamais utilisé auparavant, il porte le F1 de 83~\% à 92~\% par rapport aux règles publiques et divise les fausses alertes par trois. Tout fonctionne sur un ordinateur portable, sans service externe.
+
+Le projet nous a surtout montré qu'un modèle de taille moyenne devient utile quand on l'entoure bien. Un bon point de départ, un test objectif et un retour précis sur ses erreurs comptent beaucoup dans le résultat. L'analyste, lui, reçoit une règle déjà vérifiée et garde le dernier mot.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\Needspace{6cm}
+\section*{Références}
+\addcontentsline{toc}{section}{Références}
+\begin{small}
+\begin{enumerate}[label={[\arabic*]}, noitemsep, leftmargin=*]
+  \item SigmaHQ, bibliothèque publique de règles Sigma : \url{https://github.com/SigmaHQ/sigma}
+  \item OTRF, Security Datasets : \url{https://github.com/OTRF/Security-Datasets}
+  \item MITRE ATT\&CK : \url{https://attack.mitre.org}
+  \item pySigma : \url{https://github.com/SigmaHQ/pySigma}
+  \item Ollama : \url{https://ollama.com}
+  \item P. Lewis et al., \textit{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}, NeurIPS, 2020.
+  \item S. Robertson et H. Zaragoza, \textit{The Probabilistic Relevance Framework: BM25 and Beyond}, 2009.
+\end{enumerate}
+\end{small}
+
+\end{document}

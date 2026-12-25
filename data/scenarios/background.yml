@@ -1,0 +1,141 @@
+# Activité normale réelle, commune aux 5 scénarios. Dev et test viennent de traces différentes.
+- id: bruit-dev-b1
+  split: dev
+  kind: background
+  source: otrf
+  note: Service Windows.
+  file: credential_access/host/cmd_dumping_ntds_dit_file_volume_shadow_copy.zip
+  match: -s wlidsvc
+- id: bruit-dev-b2
+  split: dev
+  kind: background
+  source: otrf
+  note: Service Windows.
+  file: credential_access/host/cmd_dumping_ntds_dit_file_volume_shadow_copy.zip
+  match: -s AppXSvc
+- id: bruit-dev-b3
+  split: dev
+  kind: background
+  source: otrf
+  note: Tâche de fond Windows.
+  file: credential_access/host/cmd_dumping_ntds_dit_file_volume_shadow_copy.zip
+  match: BackgroundTaskHost.WebAccountProvider
+- id: bruit-dev-b4
+  split: dev
+  kind: background
+  source: otrf
+  note: Protection SmartScreen.
+  file: credential_access/host/cmd_dumping_ntds_dit_file_volume_shadow_copy.zip
+  match: smartscreen.exe -Embedding
+- id: bruit-dev-b5
+  split: dev
+  kind: background
+  source: otrf
+  note: Service Windows.
+  file: credential_access/host/cmd_dumping_ntds_dit_file_volume_shadow_copy.zip
+  match: -s NetSetupSvc
+- id: bruit-dev-b6
+  split: dev
+  kind: background
+  source: otrf
+  note: Mise à jour de Edge.
+  file: credential_access/host/cmd_dumping_ntds_dit_file_volume_shadow_copy.zip
+  match: MicrosoftEdgeUpdate.exe
+- id: bruit-dev-b7
+  split: dev
+  kind: background
+  source: otrf
+  note: Service WMI.
+  file: credential_access/host/cmd_dumping_ntds_dit_file_volume_shadow_copy.zip
+  match: wmiprvse.exe -Embedding
+- id: bruit-dev-b8
+  split: dev
+  kind: background
+  source: otrf
+  note: rundll32 utilisé normalement par Windows.
+  file: credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip
+  match: SHCreateLocalServerRunDll
+- id: bruit-dev-b9
+  split: dev
+  kind: background
+  source: otrf
+  note: Télémétrie Windows.
+  file: credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip
+  match: appraiser.dll
+- id: bruit-dev-b10
+  split: dev
+  kind: background
+  source: otrf
+  note: Télémétrie Windows.
+  file: credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip
+  match: pcasvc.dll
+- id: bruit-test-b1
+  split: test
+  kind: background
+  source: otrf
+  note: Session Bureau à distance.
+  file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+  match: TSTheme.exe
+- id: bruit-test-b2
+  split: test
+  kind: background
+  source: otrf
+  note: Pilote en mode utilisateur.
+  file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+  match: WUDFHost.exe
+- id: bruit-test-b3
+  split: test
+  kind: background
+  source: otrf
+  note: Écran de connexion.
+  file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+  match: LogonUI.exe
+- id: bruit-test-b4
+  split: test
+  kind: background
+  source: otrf
+  note: Presse-papiers du Bureau à distance.
+  file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+  match: rdpclip
+- id: bruit-test-b5
+  split: test
+  kind: background
+  source: otrf
+  note: Tâche planifiée Windows.
+  file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+  match: KEYROAMING
+- id: bruit-test-b6
+  split: test
+  kind: background
+  source: otrf
+  note: Service Windows.
+  file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+  match: -s DsmSvc
+- id: bruit-test-b7
+  split: test
+  kind: background
+  source: otrf
+  note: Tâche de fond Windows.
+  file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+  match: CortanaUI
+- id: bruit-test-b8
+  split: test
+  kind: background
+  source: otrf
+  note: Service Windows.
+  file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+  match: -s ScDeviceEnum
+- id: bruit-test-b9
+  split: test
+  kind: background
+  source: otrf
+  note: Cache graphique Windows.
+  file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+  match: dxgiadaptercache.exe
+- id: bruit-test-b10
+  split: test
+  kind: background
+  source: otrf
+  note: Mise à jour des stratégies.
+  file: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+  match: gpupdate.exe

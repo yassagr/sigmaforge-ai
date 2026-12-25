@@ -1,0 +1,15 @@
+{
+  "technique": "T1490",
+  "name": "Suppression des copies de sauvegarde par vssadmin",
+  "description": "Avant de chiffrer les fichiers, un rançongiciel utilise vssadmin.exe pour supprimer les copies instantanées (shadow copies) et empêcher la restauration.",
+  "events": [
+    {"label": true, "Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin delete shadows /all /quiet", "OriginalFileName": "VSSADMIN.EXE", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\j.martin", "IntegrityLevel": "High"},
+    {"label": true, "Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin.exe Delete Shadows /For=C: /Quiet", "OriginalFileName": "VSSADMIN.EXE", "ParentImage": "C:\\Users\\Public\\maj.exe", "User": "CORP\\j.martin", "IntegrityLevel": "High"},
+    {"label": true, "Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin resize shadowstorage /for=C: /on=C: /maxsize=401MB", "OriginalFileName": "VSSADMIN.EXE", "ParentImage": "C:\\Users\\Public\\maj.exe", "User": "CORP\\j.martin", "IntegrityLevel": "High"},
+    {"label": false, "Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin list shadows", "OriginalFileName": "VSSADMIN.EXE", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\adm_dupont", "IntegrityLevel": "High"},
+    {"label": false, "Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin list shadowstorage", "OriginalFileName": "VSSADMIN.EXE", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "User": "CORP\\adm_dupont", "IntegrityLevel": "High"},
+    {"label": false, "Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin resize shadowstorage /for=D: /on=D: /maxsize=20%", "OriginalFileName": "VSSADMIN.EXE", "ParentImage": "C:\\Program Files\\Contoso Backup\\agent.exe", "User": "CORP\\svc_backup", "IntegrityLevel": "High"},
+    {"label": false, "Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c del /q C:\\Windows\\Temp\\rapport.tmp", "OriginalFileName": "Cmd.Exe", "ParentImage": "C:\\Windows\\explorer.exe", "User": "CORP\\j.martin", "IntegrityLevel": "Medium"},
+    {"label": false, "Image": "C:\\Windows\\System32\\svchost.exe", "CommandLine": "svchost.exe -k netsvcs -p", "OriginalFileName": "svchost.exe", "ParentImage": "C:\\Windows\\System32\\services.exe", "User": "NT AUTHORITY\\SYSTEM", "IntegrityLevel": "System"}
+  ]
+}
